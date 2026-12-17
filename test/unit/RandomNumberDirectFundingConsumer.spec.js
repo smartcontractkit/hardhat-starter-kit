@@ -22,7 +22,8 @@ const { assert, expect } = require("chai")
           // conditions, plus some wiggle room:
           //   - 10 words requested
           //   - Refund issued to consumer
-          const wrapperGasOverhead = BigNumber.from("13400")
+          //   - Contracts compiled without the optimizer, as `yarn coverage` does
+          const wrapperGasOverhead = BigNumber.from("20000")
           const coordinatorGasOverheadNative = BigNumber.from("90000")
           const coordinatorGasOverheadLink = BigNumber.from("112000")
           const coordinatorGasOverheadPerWord = BigNumber.from("435")
@@ -188,6 +189,7 @@ const { assert, expect } = require("chai")
                               .connect(consumerOwner)
                               .requestRandomWords(gasLimit, 3, numWords, {
                                   gasPrice: oneHundredGwei,
+                                  gasLimit: 1_000_000,
                               })
                       )
                           .to.emit(coordinator, "RandomWordsRequested")
@@ -218,6 +220,7 @@ const { assert, expect } = require("chai")
                           .connect(consumerOwner)
                           .requestRandomWords(gasLimit, 3, numWords, {
                               gasPrice: oneHundredGwei,
+                              gasLimit: 1_000_000,
                           })
 
                       const requestId = await consumer.lastRequestId()
@@ -283,6 +286,7 @@ const { assert, expect } = require("chai")
                           .connect(consumerOwner)
                           .requestRandomWords(gasLimit, 3, numWords, {
                               gasPrice: oneHundredGwei,
+                              gasLimit: 1_000_000,
                           })
 
                       const requestId = await consumer.lastRequestId()
@@ -323,6 +327,7 @@ const { assert, expect } = require("chai")
                       await expect(
                           consumer.connect(consumerOwner).requestRandomWords(250_000, 3, 1, {
                               gasPrice: oneHundredGwei,
+                              gasLimit: 1_000_000,
                           })
                       ).to.reverted
                   })
@@ -340,6 +345,7 @@ const { assert, expect } = require("chai")
                               .connect(consumerOwner)
                               .requestRandomWords(gasLimit, 3, numWords, {
                                   gasPrice: oneHundredGwei,
+                                  gasLimit: 1_000_000,
                               })
                       ).to.revertedWith("numWords too high")
                   })
@@ -353,6 +359,7 @@ const { assert, expect } = require("chai")
 
                       await consumer.connect(consumerOwner).requestRandomWords(gasLimit, 3, 4, {
                           gasPrice: oneHundredGwei,
+                          gasLimit: 1_000_000,
                       })
 
                       const requestId = await consumer.lastRequestId()
